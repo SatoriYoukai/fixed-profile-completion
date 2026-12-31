@@ -77,7 +77,9 @@ $$
 T=(1,1,2,4,1,4,4,5,3,6,4,6,10,4).
 $$
 
-A short exhaustive certificate starts with the two constant terms. At step $j$, split $R_j-\sum_{0\lt i\lt j}U_iV_{j-i}$ in all ways as $U_j+V_j$ with both entries nonnegative. Discard a branch whenever the partial product already exceeds $R$ at any degree, including degrees above 14. No later coefficient can undo such an excess. The counts of surviving partial pairs from step 0 through step 14 are
+[Evaluating the length polynomial at four](evaluation.md) gives a short proof of this list by hand. The Python checker uses an exhaustive search instead.
+
+The search starts with the two constant terms. At step $j$, split $R_j-\sum_{0\lt i\lt j}U_iV_{j-i}$ in all ways as $U_j+V_j$ with both entries nonnegative. Discard a branch whenever the partial product already exceeds $R$ at any degree, including degrees above 14. No later coefficient can undo such an excess. The counts of surviving partial pairs from step 0 through step 14 are
 
 $$1,3,11,25,35,68,148,112,68,32,12,10,4,4,4.$$
 
