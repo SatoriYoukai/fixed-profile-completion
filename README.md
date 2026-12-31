@@ -2,9 +2,9 @@
 
 Fix the binary alphabet and the number of words at **each length** of [Siyuan Li's 111-word code](https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt). Prescribe a subset of that table and allow every other word to change. How few prescribed words can rule out every positive completion with those counts?
 
-**The answer is three.** The words $\{aa,aabb,abbaa\}$ suffice. Each of the 6,105 pairs in the table has its own positive completion with exactly the required counts. A full enumeration finds 957 obstructed triples among 221,815 triples.
+**The answer is three.** The words $\lbrace aa,aabb,abbaa\rbrace$ suffice. Each of the 6,105 pairs in the table has its own positive completion with exactly the required counts. A full enumeration finds 957 obstructed triples among 221,815 triples.
 
-The fixed counts matter. The same three words have an explicit **13-word** positive completion when the counts are free. The [AI Math report on four prescribed words](https://github.com/egilburg/aimath/tree/85f3b3bd32389a9bccf05c3656161a92350e839c/four_word_positive_code_completion) (r3, §2, Theorem 1) allows the completed code's length profile to vary. Its four words $\{aa,aaba,abab,babab\}$ obstruct positive completion even with that freedom. The two thresholds concern different questions.
+The fixed counts matter. The same three words have an explicit **13-word** positive completion when the counts are free. The [AI Math report on four prescribed words](https://github.com/egilburg/aimath/tree/85f3b3bd32389a9bccf05c3656161a92350e839c/four_word_positive_code_completion) (r3, §2, Theorem 1) allows the completed code's length profile to vary. Its four words $\lbrace aa,aaba,abab,babab\rbrace$ obstruct positive completion even with that freedom. The two thresholds concern different questions.
 
 ## Run the checks
 
@@ -25,9 +25,9 @@ The second checker reads the original table and tests coverage and the word-by-w
 
 ## What is being completed?
 
-Write $A=\{a,b\}$ and $\varepsilon$ for the empty word. A code is a set of nonempty words for which different sequences of words have different concatenations. A positive completion of $U$ is a finite maximal code $D\supseteq U$ admitting languages $S,P$ such that the map
+Write $A=\lbrace a,b\rbrace$ and $\varepsilon$ for the empty word. A code is a set of nonempty words for which different sequences of words have different concatenations. A positive completion of $U$ is a finite maximal code $D\supseteq U$ admitting languages $S,P$ such that the map
 
-$$S\times D^*\times P\longrightarrow A^*,\qquad(s,x,p)\longmapsto sxp$$
+$$S\times D^{\ast}\times P\longrightarrow A^{\ast},\qquad(s,x,p)\longmapsto sxp$$
 
 is bijective. We can even allow infinite $S,P$ initially. Here $U$ is drawn from the particular table $C$ and the length histogram of $D$ must equal that of $C$. In increasing order of length from 0 to 15 this histogram is
 
@@ -49,7 +49,9 @@ Send both letters to $t$ and denote the images of $P,S$ by $U(t),V(t)$. Comparin
 
 $$
 UV=R=\frac{1-\sum_j H_jt^j}{1-2t},
-\qquad
+$$
+
+$$
 R=(1,2,3,6,5,5,8,9,8,9,10,10,16,14,4).
 $$
 
@@ -59,25 +61,27 @@ There are exactly four ordered possibilities,
 
 $$
 (1,R),\quad(R,1),\quad(1+t,T),\quad(T,1+t),
-\qquad
+$$
+
+$$
 T=(1,1,2,4,1,4,4,5,3,6,4,6,10,4).
 $$
 
-A short exhaustive certificate starts with the two constant terms. At step $j$, split $R_j-\sum_{0<i<j}U_iV_{j-i}$ in all ways as $U_j+V_j$ with both entries nonnegative. Discard a branch whenever the partial product already exceeds $R$ at any degree, including degrees above 14. No later coefficient can undo such an excess. The counts of surviving partial pairs from step 0 through step 14 are
+A short exhaustive certificate starts with the two constant terms. At step $j$, split $R_j-\sum_{0\lt i\lt j}U_iV_{j-i}$ in all ways as $U_j+V_j$ with both entries nonnegative. Discard a branch whenever the partial product already exceeds $R$ at any degree, including degrees above 14. No later coefficient can undo such an excess. The counts of surviving partial pairs from step 0 through step 14 are
 
 $$1,3,11,25,35,68,148,112,68,32,12,10,4,4,4.$$
 
 The four displayed products attain equality. One can also obtain the same list from [Li's length-polynomial calculation, §5](https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/proof/N3B_v1_binary_code.md).
 
-Reversing all words swaps the two length factors. We can therefore assume $P$ is $\{\varepsilon\}$, $\{\varepsilon,a\}$ or $\{\varepsilon,b\}$. In these three cases $P(1-A)=1-Z$, where respectively
+Reversing all words swaps the two length factors. We can therefore assume $P$ is $\lbrace \varepsilon\rbrace$, $\lbrace \varepsilon,a\rbrace$ or $\lbrace \varepsilon,b\rbrace$. In these three cases $P(1-A)=1-Z$, where respectively
 
 $$
-Z=A,\qquad X=\{b,aa,ab\},\qquad Y=\{a,ba,bb\}.
+Z=A,\qquad X=\lbrace b,aa,ab\rbrace,\qquad Y=\lbrace a,ba,bb\rbrace.
 $$
 
 Each choice of $Z$ is a prefix code. The equation becomes $D=1-S+ZS$. Every nonempty $s\in S$ must be $zs'$ with $z\in Z,s'\in S$, or the coefficient at $s$ would be negative. This representation is unique. Peeling off the leftmost block leads to the root $\varepsilon$. Thus $S$ is the internal set of a full tree whose children of $s$ are all the $zs$. The leaves are exactly $D$. This is a suffix tree over the **blocks** in $Z$.
 
-Conversely any such full tree gives the identity by expansion. In the binary tree case the internal counts by binary length are $R$. For $X$ or $Y$ they are $T$. The number of available nodes at length $j>0$ is $2R_{j-1}$ or $T_{j-1}+2T_{j-2}$, respectively, with missing entries zero. Subtracting the required internal count gives $H_j$ in both cases. For one fixed orientation and the fixed alphabet $X$ alone, the product of the numbers of possible choices is
+Conversely any such full tree gives the identity by expansion. In the binary tree case the internal counts by binary length are $R$. For $X$ or $Y$ they are $T$. The number of available nodes at length $j\gt 0$ is $2R_{j-1}$ or $T_{j-1}+2T_{j-2}$, respectively, with missing entries zero. Subtracting the required internal count gives $H_j$ in both cases. For one fixed orientation and the fixed alphabet $X$ alone, the product of the numbers of possible choices is
 
 $$
 \prod_{j=1}^{13}\binom{T_{j-1}+2T_{j-2}}{T_j}
@@ -113,16 +117,16 @@ For the last pair, $abbab,abbabbab$, the reversed block lists are $(ba,bb,a)$ an
 This proves the minimum of three **among subsets of the given table**. For the separate count of 957, the program applies the same necessary and sufficient test to every triple in all orientations. Exactly three obstructed triples attain the minimum combined length of 11,
 
 $$
-\{aa,aaab,abbaa\},\quad\{aa,aaab,bbbaa\},\quad\{aa,aabb,abbaa\}.
+\lbrace aa,aaab,abbaa\rbrace,\quad\lbrace aa,aaab,bbbaa\rbrace,\quad\lbrace aa,aabb,abbaa\rbrace.
 $$
 
 ## What happens when the counts can change?
 
-Use the complete prefix code $B=\{aa,ab,bb,baa,bab\}$ and put
-$P=\{\varepsilon,a,b,ba\}$, $S=\{\varepsilon,bb,baa\}$. Take
+Use the complete prefix code $B=\lbrace aa,ab,bb,baa,bab\rbrace$ and put
+$P=\lbrace \varepsilon,a,b,ba\rbrace$, $S=\lbrace \varepsilon,bb,baa\rbrace$. Take
 
 $$
-D=(B\setminus\{bb,baa\})\cup B\{bb,baa\}.
+D=(B\setminus\lbrace bb,baa\rbrace)\cup B\lbrace bb,baa\rbrace.
 $$
 
 Direct expansion gives $1-B=P(1-A)$ and $1-D=(1-B)S$. The 13 words have counts $2,1,3,5,2$ at lengths $2$ through $6$, so Kraft equality gives maximality. They include $aa$, $aa\cdot bb$ and $ab\cdot baa$. This short construction alone shows why the unrestricted four-word threshold is compatible with our result.
