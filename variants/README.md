@@ -112,11 +112,13 @@ $$
 g=s_{m,m}/(1+t)=1-t+3t^2-t^3+t^4+(2+m)t^5.
 $$
 
-Then $g$ is irreducible modulo the prime in the following array, with rows indexed by $m=0,1,2$ and columns by $n=0,1,2$.
+Then $g$ is irreducible modulo the prime at row $m$ and column $n$.
 
-$$
-\begin{pmatrix}3&2&5\\5&7&3\\5&2&5\end{pmatrix}
-$$
+| $m$ | $n=0$ | $n=1$ | $n=2$ |
+|---:|---:|---:|---:|
+| 0 | 3 | 2 | 5 |
+| 1 | 5 | 7 | 3 |
+| 2 | 5 | 2 | 5 |
 
 The [independent certificate](irreducible.py) tests every monic divisor through half the degree. Each reduction preserves degree, and the integer polynomials are primitive since their constant terms are one. Thus $q,g$ are irreducible over the rationals.
 
