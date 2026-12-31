@@ -1,0 +1,13 @@
+name = "profile"
+version = "1.0.0"
+defaultTargets = ["Profile"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Schutzenberger"
+
+[[lean_lib]]
+name = "Profile"

@@ -8,7 +8,17 @@ The fixed counts matter. The same three words have an explicit **13-word** posit
 
 ## Run the checks
 
-Python 3.10 or newer is sufficient. No installation or network access is required.
+The [Lean 4.33.1 proof](lean/README.md) establishes the exact minimum of three and verifies the 13-word example. It allows arbitrary factors in the obstruction and constructs finite factors for every pair. The proof uses only Lean's bundled `Init` and local modules.
+
+```sh
+cd lean
+lake build
+lake env lean Audit.lean
+lake env leanchecker --fresh -v Profile
+cd ..
+```
+
+For the separate Python checks, Python 3.10 or newer is sufficient. No additional packages or network access are required.
 
 ```sh
 python check.py --all-triples
@@ -137,4 +147,4 @@ The four words in the AI Math report also give an inclusion-minimal obstruction 
 
 This note grew out of choosing length-matched controls for a neural learning experiment. The source table comes from Siyuan Li's [binary counterexample](https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773), preserved under [its MIT license](source/LICENSE). The prefix and suffix constructions are classical. See [De Felice, *On a complete set of operations for factorizing codes* (2006), §§2.2 and 2.5](https://www.numdam.org/article/ITA_2006__40_1_29_0.pdf).
 
-AI agents derived the fixed-profile classification and certificates, wrote this note and the code, and performed the computational cross-checks. The source table and prior results retain their own authorship. This note makes no priority claim. The Python checks are finite computations. They have not been formalized in a proof assistant or reviewed by a human referee. No neural prediction enters the proof.
+AI agents derived the fixed-profile classification and certificates, wrote this note and the code, developed the Lean proofs and performed the computational cross-checks. The source table and prior results retain their own authorship. This note makes no priority claim. The [Lean proof](lean/Profile.lean) uses a separate family of 34 trees to cover every pair. The full classification, the general tree-filling criterion, the count of 957 obstructed triples and the Python programs remain outside that proof. The work has not undergone human peer review. No neural prediction enters the proof.
