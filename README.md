@@ -6,6 +6,8 @@ Fix the binary alphabet and the number of words at **each length** of [Siyuan Li
 
 The fixed counts matter. The same three words have an explicit **13-word** positive completion when the counts are free. The [AI Math report on four prescribed words](https://github.com/egilburg/aimath/tree/85f3b3bd32389a9bccf05c3656161a92350e839c/four_word_positive_code_completion) (r3, §2, Theorem 1) allows the completed code's length profile to vary. Its four words $\lbrace aa,aaba,abab,babab\rbrace$ obstruct positive completion even with that freedom. The two thresholds concern different questions.
 
+[A separate extension](variants/README.md) keeps the signed construction's left factor fixed and varies a subset of 16 possible terms on the right. Exactly 16 choices give word sets. The other 15 have minimum **two** when each is tested against its own length profile. This extension has a mathematical argument and independent Python checks. The Lean proof below concerns the original table.
+
 ## Run the checks
 
 The [Lean 4.33.1 proof](lean/README.md) establishes the exact minimum of three and verifies the 13-word example. It allows arbitrary factors in the obstruction and constructs finite factors for every pair. The proof uses only Lean's bundled `Init` and local modules.
