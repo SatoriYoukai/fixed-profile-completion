@@ -1,0 +1,13 @@
+2 aa
+4 aaab aaba aabb abab abbb bbab bbbb
+5 abbaa abbab babab bbbaa bbbab
+6 baabaa babbaa
+7 aababaa abbaaab abbaabb abbabbb bbbaaab bbbaabb bbbabbb
+8 abbaabab abbabbab baabaaab baabaabb baababbb babbaaab babbaabb babbabbb bbbaabab bbbabbab
+9 aababaaab aababaabb aabababbb baabaabab baababbab babbaabab babbabbab
+10 aabaababab aabaabbbab aabaabbbbb aababaabab aabababbab aababbabab aababbbbab aababbbbbb
+11 aabaabaabaa aabaababbaa aabaabbabab aabaabbbbaa aabaabbbbab aababbaabaa aababbabbaa aababbbabab aababbbbbaa aababbbbbab
+12 aabaabbaabaa aabaabbabbaa aababbbaabaa aababbbabbaa
+13 aabaabaabaaab aabaabaabaabb aabaabaababbb aabaababbaaab aabaababbaabb aabaababbabbb aabaabbbbaaab aabaabbbbaabb aabaabbbbabbb aababbaabaaab aababbaabaabb aababbaababbb aababbabbaaab aababbabbaabb aababbabbabbb aababbbbbaaab aababbbbbaabb aababbbbbabbb
+14 aabaabaabaabab aabaabaababbab aabaababbaabab aabaababbabbab aabaabbaabaaab aabaabbaabaabb aabaabbaababbb aabaabbabbaaab aabaabbabbaabb aabaabbabbabbb aabaabbbbaabab aabaabbbbabbab aababbaabaabab aababbaababbab aababbabbaabab aababbabbabbab aababbbaabaaab aababbbaabaabb aababbbaababbb aababbbabbaaab aababbbabbaabb aababbbabbabbb aababbbbbaabab aababbbbbabbab
+15 aabaabbaabaabab aabaabbaababbab aabaabbabbaabab aabaabbabbabbab aababbbaabaabab aababbbaababbab aababbbabbaabab aababbbabbabbab
